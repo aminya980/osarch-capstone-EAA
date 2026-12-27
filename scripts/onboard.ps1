@@ -41,5 +41,5 @@ icacls $folder /inheritance:r /grant:r "${Login}:(OI)(CI)M" '*S-1-5-32-544:(OI)(
 if ($LASTEXITCODE -ne 0) { throw 'icacls failed.' }
 
 # 6. The same employee on Linux
-ssh -t "$LinuxUser@$LinuxHost" "sudo bash ~/capstone/scripts/bash/onboard.sh $Login '$FullName' $Group"
+ssh -t "$LinuxUser@$LinuxHost" "sudo bash ~/capstone/scripts/onboard.sh $Login '$FullName' $Group"
 if ($LASTEXITCODE -ne 0) { Write-Error 'Linux part failed. Check SSH and the Linux script.' }
