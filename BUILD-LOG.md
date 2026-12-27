@@ -1,1 +1,11 @@
+# Build log
 
+| Date | Member | What was done | Files | Problem and fix |
+| --- | --- | --- | --- | --- |
+| 2026-12-27 | Adiyana | Created the project folders, added the architecture heading and documented team responsibilities and VM commands. | `.gitattributes`, `docs/architecture.md`, `README.md`, `scripts/.gitkeep`, `runbooks/.gitkeep`, `evidence/.gitkeep` | Windows line endings can break Bash scripts. Set LF for all shell scripts. |
+| 2026-12-27 | Adiyana | Compared eight products, calculated the budget and checked five decisions against the scripts and test reports. | `docs/hardware-standard.md`, `docs/decisions.md`, `BUILD-LOG.md` | Counting only occupied desks would omit the two spare PCs. Added a separate line for both spares and counted 30 headsets. |
+| 2026-12-27 | Amina | Configured VMware VMnet1 and tested ping in both directions. Each VM received four replies out of four. | `docs/architecture.md`, `evidence/ping.md` | Ubuntu could not reach Windows at 192.168.56.10. Windows had received 192.168.56.128 automatically. Setting Ethernet1 to 192.168.56.10 fixed the problem. |
+| 2026-12-27 | Amina | Wrote and tested the Ubuntu script for employee accounts, group membership and private work folders. | `scripts/onboard.sh` | An earlier test had created `operators`. The script checked the group with `getent` and added `test-user2` to it. |
+| 2026-12-27 | Eva | Wrote the Windows onboarding script and both inventory scripts. Added the employee to the assigned group and the built-in Users group. | `scripts/onboard.ps1`, `scripts/inventory.ps1`, `scripts/inventory.sh` | The Users group name varies by Windows language. The script uses its SID, S-1-5-32-545. |
+| 2026-12-27 | Amina | Moved the scripts into `scripts/` and corrected the SSH commands and the CSV destination. | `scripts/onboard.ps1`, `scripts/inventory.ps1` | The SSH commands included an extra `bash/` directory. Removed it and changed the CSV path to go up one directory from `scripts/`. |
+| 2026-12-27 | Team test on Amina's VMs | Created `test-user2` on both VMs with one command and ran it again. The CSV contains one Windows row and one Ubuntu row under the same seven columns. | `evidence/onboarding.md`, `evidence/onboarding-two-runs.png`, `evidence/inventory.csv` | Both systems reused the accounts. Only sudo requested a password on the second run. |
