@@ -20,10 +20,10 @@ $windows = [pscustomobject]@{
 }
 
 # Linux prints one CSV line with the same columns
-$linux = ssh "$LinuxUser@$LinuxHost" "bash ~/capstone/scripts/bash/inventory.sh"
+$linux = ssh "$LinuxUser@$LinuxHost" "bash ~/capstone/scripts/inventory.sh"
 if ($LASTEXITCODE -ne 0 -or -not $linux) { throw 'Linux is unreachable. CSV was not written.' }
 
-$file = Join-Path $PSScriptRoot '..\..\evidence\inventory.csv'
+$file = Join-Path $PSScriptRoot '..\evidence\inventory.csv'
 $lines = @($windows | ConvertTo-Csv -NoTypeInformation) + $linux
 $lines | Set-Content -Path $file -Encoding UTF8
 "Saved: $file"
